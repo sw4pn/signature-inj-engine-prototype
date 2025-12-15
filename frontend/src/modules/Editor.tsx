@@ -8,6 +8,7 @@ import { nanoid } from "nanoid";
 import FieldRenderer from "../components/FieldRenderer";
 import SignatureModal from "../components/SignatureModal";
 import { signPdf } from "../service/signPdf";
+import { API_BASE } from "../utils/constants";
 
 interface PixelBox {
   x: number;
@@ -29,6 +30,7 @@ const Editor = () => {
   const [fields, setFields] = useState<NormalizedField[]>([]);
   const [activeSignatureField, setActiveSignatureField] =
     useState<NormalizedField | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   /**
    * When PDF is rendered
@@ -109,9 +111,11 @@ const Editor = () => {
   };
 
   async function handleSign() {
+    setIsLoading(true);
     const signatureField = fields.find((f) => f.type === "signature");
-    if (!signatureField || !signatureField?.signatureDataUrl) {
+    if (signatureField && !signatureField?.signatureDataUrl) {
       alert("Please add a signature field first.");
+      setIsLoading(false);
       return;
     }
 
@@ -119,7 +123,10 @@ const Editor = () => {
       pdfId: "sample",
       fields,
     });
-    window.open(res.signedPdfUrl, "_blank");
+    setIsLoading(false);
+    const url = API_BASE + res.signedPdfUrl;
+    alert(`PDF signed successfully! click ${url} to view it.`);
+    window.open(url, "_blank");
   }
 
   const saveSignature = (dataUrl: string) => {
@@ -204,8 +211,9 @@ const Editor = () => {
               <button
                 onClick={handleSign}
                 className="px-4 py-2 bg-sky-800 hover:bg-sky-700 font-medium cursor-pointer text-white rounded"
+                disabled={isLoading}
               >
-                Submit Document
+                {isLoading ? "Submitting..." : "Submit Document"}
               </button>
             </div>
             <Toolbar onAdd={addField} />

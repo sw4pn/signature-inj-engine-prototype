@@ -25,11 +25,7 @@ export async function getSignedPdfUrl(req: Request, res: Response) {
     signedPdfPath: signedPdfPath,
   });
 
-  const baseUrl = `${config.URL}:${config.PORT}/signed/${signedPdfPath
-    .split("/")
-    .pop()}`;
-
   sendResponse(req, res, 200, true, "PDF signed successfully", {
-    signedPdfUrl: baseUrl,
+    signedPdfUrl: `/signed/${signedPdfPath.split("/").pop()}`,
   });
 }

@@ -1,6 +1,5 @@
 import type { NormalizedField } from "../types";
-
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+import { API_BASE } from "../utils/constants";
 
 export async function signPdf(payload: {
   pdfId: string;
