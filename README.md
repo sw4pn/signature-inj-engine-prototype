@@ -14,8 +14,8 @@
 
 ## Live Demo
 
-- Frontend: https://x.netlify.app
-- Backend: https://x.onrender.com
+- Frontend: https://signpdf-prototype.netlify.app
+- Backend: https://signature-inj-engine-prototype.onrender.com/
 
 ## How to Run Locally
 
